@@ -137,6 +137,33 @@ switch ($programStudi) {
   default: 
     $fokusProgramStudi = "Belum ditentukan"; 
 } 
+
+// P7 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') { 
+  $_SESSION['pesanKesalahan'] = $pesanKesalahan; 
+ 
+  $_SESSION['nama'] = $nama; 
+  $_SESSION['email'] = $email; 
+  $_SESSION['semester'] = $semesterForm; 
+  $_SESSION['tanggal'] = $tanggal; 
+  $_SESSION['jenis_pesan'] = $jenisPesan; 
+  $_SESSION['prodi'] = $prodi; 
+  $_SESSION['minat'] = $minat; 
+  $_SESSION['pesan'] = $pesan; 
+ 
+  header('Location: index.php'); 
+  exit; 
+} 
+ 
+$pesanKesalahan = $_SESSION['pesanKesalahan'] ?? ''; 
+$nama = $_SESSION['nama'] ?? ''; 
+$email = $_SESSION['email'] ?? ''; 
+$semesterForm = $_SESSION['semester'] ?? ''; 
+$tanggal = $_SESSION['tanggal'] ?? date("Y-m-d"); 
+$jenisPesan = $_SESSION['jenis_pesan'] ?? ''; 
+$prodi = $_SESSION['prodi'] ?? ''; 
+$minat = $_SESSION['minat'] ?? ''; 
+$pesan = $_SESSION['pesan'] ?? '';
 ?> 
 <!doctype html> 
 <html lang="id"> 
@@ -244,10 +271,10 @@ $catatanTambahan; ?></p>
  
       <p> 
         Kunjungi 
-        <a href="https://github.com/<?php echo PROFIL_GITHUB;?>">Profil GITHUB saya</a> 
+        <a target= "_blank" href="https://github.com/<?php echo PROFIL_GITHUB;?>">Profil GITHUB saya</a> 
       </p> 
  
-      <form id="contactForm" action="indexGet.php" method="get" novalidate> 
+      <form id="contactForm" action="index.php" method="post" novalidate> 
         <div class="form-group"> 
           <label for="nama">Nama Lengkap</label><br /> 
  
@@ -337,4 +364,3 @@ required />
 </body> 
  
 </html>
-6

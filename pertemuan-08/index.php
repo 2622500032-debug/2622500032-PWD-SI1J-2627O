@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once("fungsi.php");
 
 /* ====== DATA IDENTITAS (GANTI DENGAN DATA ANDA) ====== */
 $nim = "2622500032";
@@ -62,7 +63,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $prodi = trim((string) ($_POST['prodi'] ?? ''));
   $alamat = trim((string) ($_POST['alamat'] ?? ''));
   $minat = $_POST['minat'] ?? [];
-
+  
+  if (!is_array($minat)) {
+$minat = [];
+  }
+  
   // Validasi sisi peladen
   $pesanKesalahan = '';
   if ($nama === '') {

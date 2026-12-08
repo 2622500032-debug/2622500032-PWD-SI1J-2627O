@@ -2,7 +2,39 @@
 session_start();
 require_once("fungsi.php");
 
-/* ====== DATA IDENTITAS (GANTI DENGAN DATA ANDA) ====== */
+// P9: Memproses data formulir dan menyimpannya ke dalam session. 
+if ($_SERVER["REQUEST_METHOD"] === "POST") { 
+  $nama = trim((string) ($_POST["nama"] ?? "")); 
+  $email = trim((string) ($_POST["email"] ?? "")); 
+  $semesterForm = trim((string) ($_POST["semester"] ?? "")); 
+  $tanggal = trim((string) ($_POST["tanggal"] ?? "")); 
+  $jenisPesan = trim((string) ($_POST["jenis_pesan"] ?? "")); 
+  $minat = $_POST["minat"] ?? []; 
+  $prodi = trim((string) ($_POST["prodi"] ?? "")); 
+  $pesan = trim((string) ($_POST["pesan"] ?? "")); 
+ 
+  // Checkbox dapat mengirimkan lebih dari satu nilai. 
+  if (!is_array($minat)) { 
+    $minat = []; 
+  } 
+ 
+  // Menyimpan semua data formulir ke dalam satu larik asosiatif di session. 
+  $_SESSION["form_data"] = [ 
+    "nama"         => $nama, 
+    "email"        => $email, 
+    "semester"     => $semesterForm, 
+    "tanggal"      => $tanggal, 
+    "jenis_pesan"  => $jenisPesan, 
+    "minat"        => $minat, 
+    "prodi"        => $prodi, 
+    "pesan"        => $pesan, 
+  ]; 
+ 
+  // PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML. 
+  header("Location: index.php#contact"); 
+  exit; 
+} 
+
 $nim = "2622500032";
 $namaLengkap = "Christia Marcelina";
 $programStudi = "SI";
@@ -145,6 +177,10 @@ function e($teks)
 {
   return htmlspecialchars((string) $teks, ENT_QUOTES, 'UTF-8');
 }
+
+// P9: Larik terindeks untuk menyimpan teknologi web yang dipelajari. 
+$teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
+
 ?>
 <!doctype html>
 <html lang="id">
@@ -155,7 +191,7 @@ function e($teks)
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="wrapper">
+  <div class="header-top">
     
     <!-- HEADER: logo + nama website -->
     <header>

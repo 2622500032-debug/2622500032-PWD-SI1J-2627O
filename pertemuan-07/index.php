@@ -106,7 +106,7 @@ $statusAktif = true;
 $catatanTambahan = null; 
  
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar"; 
-const PROFIL_GITHUB = "2622500032-debug";
+const PROFIL_GITHUB =  "2622500032-debug";
  
 // Bagian 2: Operator 
 $batasSemester = 8; 

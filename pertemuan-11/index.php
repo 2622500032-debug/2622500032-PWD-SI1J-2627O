@@ -1,6 +1,6 @@
 <?php 
 require_once("fungsi.php"); 
-require_once("koneksi.php"); # P11 
+require_once("koneksi.php");
  
 // P11: Mengambil data kontak dari basis data menggunakan operasi READ. 
 $sql = "SELECT * FROM tbl_kontak_2622500032"; 
@@ -18,9 +18,6 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 } 
  
 // P11: Pengujian sementara hasil pengambilan data. 
-/* echo "<pre>"; 
-var_dump($dataKontak); 
-echo "</pre>"; */ 
  
 // P9: Memproses data formulir dan menyimpannya ke dalam session. 
 if ($_SERVER["REQUEST_METHOD"] === "POST") { 
